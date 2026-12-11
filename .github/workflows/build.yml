@@ -13,10 +13,15 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
       - run: npm init -y
-      - run: npm install @capacitor/core@7.4.0 @capacitor/cli@7.4.0 @capacitor/android@7.4.0
+      - run: npm install @capacitor/core@7.4.0 @capacitor/cli@7.4.0 @capacitor/android@7.4.0 @capacitor/assets@3.0.1
       - run: npx cap init "RMUSS TV" com.rmuss.tv --web-dir=www
       - run: npx cap add android
       - run: npx cap sync
+      - run: |
+          mkdir -p assets
+          cp www/icon-512.png assets/icon.png
+          cp www/splash.jpg assets/splash.png
+          npx @capacitor/assets generate --android
       - run: |
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
