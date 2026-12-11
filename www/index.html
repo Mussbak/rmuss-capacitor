@@ -887,7 +887,7 @@ function jouer(it, nom) {
     const x = view[+li.dataset.i];
     li.classList.toggle('active', !!x && key(x) === curKey);
   });
-  if (mode === 'vlc' && (NATIVE || !IN_APP)) ouvrirVLC(); else lireIci();
+  if (mode === 'vlc') ouvrirVLC(); else lireIci();
 }
 
 function ouvrirVLC() {
