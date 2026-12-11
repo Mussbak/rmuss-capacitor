@@ -13,7 +13,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
       - run: npm init -y
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/http
+      - run: npm install @capacitor/core@7.4.0 @capacitor/cli@7.4.0 @capacitor/android@7.4.0
       - run: npx cap init "RMUSS TV" com.rmuss.tv --web-dir=www
       - run: npx cap add android
       - run: npx cap sync
